@@ -15,14 +15,29 @@ export const COLORS = {
   braun: { name: "Braun", hex: "#8c5b45", q: "braun" }, dunkelbraun: { name: "Dunkelbraun", hex: "#623322", q: "dunkelbraun" }, karamell: { name: "Karamell", hex: "#b98252", q: "karamell hellbraun" },
   blau: { name: "Königsblau", hex: "#3b6cb6", q: "königsblau" }, royal: { name: "Royalblau", hex: "#2f55bd", q: "royalblau" },
   weiss: { name: "Weiß", hex: "#fbfbf9", q: "weiß" }, sand: { name: "Sand", hex: "#d3ba8c", q: "sand beige" }, schwarz: { name: "Schwarz", hex: "#1b1c20", q: "schwarz" },
+  kobalt: { name: "Kobaltblau", hex: "#123f84", q: "kobaltblau" }, hellblau: { name: "Hellblau", hex: "#c1d2f3", q: "hellblau" }, rot: { name: "Rot", hex: "#d3201f", q: "rot" },
+  gelb: { name: "Gelb", hex: "#f3dc56", q: "gelb" }, anthrazit: { name: "Anthrazit", hex: "#565d66", q: "anthrazit" },
 };
 // Farbvarianten. „echt“ ist am Maskottchen auf arminia.de abgelesen, „foto“ an den Bildern des gehäkelten Lohmanns.
 const LOOK = { ring: "weiss", huf: "schwarz", horn: "weiss", nase: "weiss", ohr: "weiss", quaste: "weiss", schal: "blau", draht: ["hellbraun", "#ab7452"] };
+const ECHT = { ...LOOK, fell: "dunkelbraun", horn: "sand", nase: "sand", ohr: "sand", quaste: "schwarz", locke: "schwarz", draht: ["grau", "#8d8981"] };
+const KIT = { ...ECHT, kit: true, schal: null, sbund: null }; // Trikot mit kurzen Ärmeln, ohne Schal, sonst wäre der Kragen verdeckt
 export const LOOKS = [
-  { ...LOOK, id: "echt", name: "Original Lohmann", info: "wie im Stadion", fell: "dunkelbraun", hose: "schwarz", pulli: "royal", bein: "dunkelbraun", horn: "sand", nase: "sand", ohr: "sand", quaste: "schwarz", schal: "royal", locke: "schwarz", draht: ["grau", "#8d8981"], streifen: true },
+  { ...ECHT, id: "echt", name: "Original Lohmann", info: "wie im Stadion", hose: "schwarz", pulli: "royal", bein: "dunkelbraun", schal: "royal",
+    stick: { id: "streifen", t: "Trikotstreifen", d: "Vorn auf dem Pulli, von dir aus rechts, vom Hosenbund bis zum Hals: eine Linie Km in Schwarz auf die Maschen häkeln, außen direkt daneben eine in Weiß.", wide: 3.4, lines: [["schwarz", [[13.5, 0], [13.5, 1]]], ["weiss", [[17, 0], [17, 1]]]] } },
   { ...LOOK, id: "foto", name: "Häkel-Lohmann", info: "wie auf den Fotos", fell: "braun", hose: "braun", pulli: "blau", bein: "blau", locke: "braun" },
-  { ...LOOK, id: "schwarz", name: "Schwarzer Pulli", info: "mit blauer Hose", fell: "braun", hose: "blau", pulli: "schwarz", bein: "schwarz", locke: "braun" },
-  { ...LOOK, id: "weiss", name: "Weißer Pulli", info: "mit hellem Fell", fell: "karamell", hose: "blau", pulli: "weiss", bein: "blau", nase: "sand", locke: "karamell" },
+  // Trikots 2026/27 und Pokalfinale 2025: kragen/buend/sbund je eine Runde pro Farbe, stick = aufgehäkelte Linien [Farbe, [[mm seitlich, Höhe 0–1], …]]
+  { ...KIT, id: "heim", name: "Heim", info: "Saison 26/27", pulli: "kobalt", hose: "schwarz", bein: "weiss", sbund: "kobalt", kragen: ["weiss"], buend: ["weiss"],
+    stick: { t: "V-Ausschnitt", d: "Vorn unter dem Kragen ein V in Weiß aufhäkeln, die Spitze sitzt mittig.", lines: [["weiss", [[-10, .98], [0, .68], [10, .98]]]] } },
+  { ...KIT, id: "auswaerts", name: "Auswärts", info: "Saison 26/27", pulli: "schwarz", hose: "schwarz", bein: "schwarz", sbund: "rot", kragen: ["rot", "weiss"], buend: ["rot", "weiss"],
+    stick: { t: "Sparren", d: "Vorn drei Winkel in Anthrazit übereinander aufhäkeln, die Spitzen zeigen nach oben.", lines: [.12, .34, .56].map(z => ["anthrazit", [[-19, z - .08], [0, z + .24], [19, z - .08]]]) } },
+  { ...KIT, id: "ausweich", name: "Ausweich", info: "Saison 26/27", pulli: "hellblau", hose: "hellblau", bein: "hellblau", sbund: "schwarz", kragen: ["schwarz"], buend: ["schwarz"] },
+  { ...KIT, id: "frauen", name: "Heim Frauen", info: "Saison 26/27", pulli: "kobalt", hose: "schwarz", bein: "weiss", sbund: "kobalt", kragen: ["weiss"], buend: ["weiss"], aermel: ["schwarz", "kobalt", "weiss", "kobalt"] },
+  { ...KIT, id: "twrot", name: "Torwart rot", info: "Saison 26/27", pulli: "rot", hose: "rot", bein: "rot", kragen: ["rot"], buend: ["rot"],
+    stick: { t: "Trikotmuster", d: "Vorn geschwungene Linien kreuz und quer aufhäkeln, vier in Kobaltblau und zwei in Gelb. Das 3D-Modell zeigt einen Vorschlag.", lines: [["kobalt", [[-20, .05], [-8, .3], [-12, .6], [-2, .92]]], ["kobalt", [[20, .1], [10, .38], [14, .66], [4, .92]]], ["kobalt", [[-22, .55], [-6, .46], [6, .2], [12, .02]]], ["kobalt", [[22, .5], [6, .56], [-6, .78], [-14, .9]]], ["gelb", [[-14, .02], [0, .34], [6, .7], [14, .92]]], ["gelb", [[-22, .3], [-14, .44], [-18, .8]]]] } },
+  { ...KIT, id: "twgelb", name: "Torwart gelb", info: "Saison 26/27", pulli: "gelb", hose: "gelb", bein: "gelb", kragen: ["gelb"], buend: ["gelb"],
+    stick: { t: "Trikotmuster", d: "Vorn fünf geschwungene Linien in Hellblau kreuz und quer aufhäkeln. Das 3D-Modell zeigt einen Vorschlag.", lines: [[[-20, .05], [-8, .3], [-12, .6], [-2, .92]], [[20, .1], [10, .38], [14, .66], [4, .92]], [[-22, .55], [-6, .46], [6, .2], [12, .02]], [[22, .5], [6, .56], [-6, .78], [-14, .9]], [[-14, .02], [0, .34], [6, .7], [14, .92]]].map(l => ["hellblau", l]) } },
+  { ...KIT, id: "finale", name: "Pokalfinale", info: "Berlin, 24. Mai 2025", pulli: "kobalt", hose: "kobalt", bein: "kobalt", kragen: ["hellblau"], buend: ["hellblau"] },
 ];
 
 // Referenzmaße in mm, am A4-Blatt aus den Fotos abgenommen (perspektivisch korrigiert).
@@ -112,7 +127,7 @@ function plan(s, w, h, F) {
   const nW = Math.max(1, Math.round(rd(L.white))), nBr = Math.max(1, Math.round(rd(L.brown)));
   const nBl = clamp(Math.round(rd(8.5)), 1, Math.max(1, straight - nW - nBr - inc * 0));
   const blackN = Math.max(inc, legN.length - nW - nBr - nBl);
-  P.leg = legN.map((n, i) => ({ n, c: i < blackN ? F.huf : i < blackN + nW ? F.ring : i < legN.length - nBr ? F.bein : F.hose }));
+  P.leg = legN.map((n, i) => ({ n, c: i < blackN ? F.huf : i >= legN.length - nBr ? F.hose : F.kit ? (F.sbund && i >= legN.length - nBr - nW ? F.sbund : F.bein) : i < blackN + nW ? F.ring : F.bein }));
   // Körper und Kopf am Stück
   const bridge = quant(st(L.gap), 3, 3), pts = REF.body.concat(REF.head), f = pchip(pts), zMax = REF.head.at(-1)[0];
   const S = 1500, arc = [0], zs = [0]; let pr = f(0);
@@ -127,6 +142,7 @@ function plan(s, w, h, F) {
   while (ns.at(-2) === 6) ns.pop();
   P.body = ns.map((n, i) => ({ n, c: zi[i] < REF.rim ? F.hose : zi[i] < REF.neck ? F.pulli : F.fell }));
   P.rim = zi.findIndex(z => z >= REF.rim); P.neck = zi.findIndex(z => z >= REF.neck);
+  (F.kragen || []).forEach((c, i, a) => { P.body[P.neck - a.length + i].c = c; });
   P.bridge = bridge; P.legN = ln;
   // Arm
   const A = REF.arm, hand = quant(st(A.hand), 6, 6), sh = Math.min(hand, quant(st(A.shoulder), 6, 6));
@@ -135,6 +151,8 @@ function plan(s, w, h, F) {
     .map(n => Math.max(n, 6));
   const hb = Math.max(hand / 6 + 1, Math.round(rd(A.brown) + hand / 12));
   P.arm = armN.map((n, i) => ({ n, c: i < hb ? F.fell : F.pulli }));
+  if (F.kit) { const b = F.buend, a0 = Math.max(hand / 6 + 1, Math.min(Math.round(aN * .52), aN - b.length - 2));
+    P.arm.forEach((r, i) => { r.c = i < a0 ? F.fell : i < a0 + b.length ? b[i - a0] : F.aermel ? F.aermel[(i - a0 - b.length) % F.aermel.length] : F.pulli; }); }
   // Horn, Ohr, Schnauze
   const Hn = Math.max(5, Math.round(rd(REF.horn.len)) + 1);
   P.horn = follow([...Array(Hn)].map((_, i) => st(REF.horn.tip + (REF.horn.base - REF.horn.tip) * i / (Hn - 1))), 6, 3).map(n => ({ n, c: F.horn }));
@@ -228,16 +246,16 @@ export function build(cfg) {
       steps: steps(P.horn, { notes: { [P.horn.length - 1]: "Mit 1 Km enden, langen Faden lassen. Locker ausstopfen. Für den Schwung den Faden an einer Seite innen durch 3 bis 4 Runden ziehen und leicht anspannen." } }) },
     { id: "ohren", name: "Ohren", make: 2, key: "ear", rows: P.ear, intro: `Kleine Kreise, die Mitte in ${N("ohr")}. Gefaltet werden daraus Kuhohren.`,
       steps: steps(P.ear, { notes: { [P.ear.length - 1]: "Mit 1 Km enden, langen Faden lassen. Nicht ausstopfen. Den Kreis unten zur Hälfte falten, die helle Mitte liegt innen, und den Knick mit 2 Stichen fixieren." } }) },
-    { id: "arme", name: "Arme", make: 2, key: "arm", rows: P.arm, intro: `Von der Hand in ${N("fell")} zum Ärmel in ${N("pulli")}.`,
+    { id: "arme", name: "Arme", make: 2, key: "arm", rows: P.arm, intro: F.aermel ? `Von der Hand in ${N("fell")} zum kurzen Ärmel. Das bunte Ärmelmuster ist hier als Ringel umgesetzt.` : `Von der Hand in ${N("fell")} zum ${F.kit ? "kurzen " : ""}Ärmel in ${N("pulli")}.`,
       steps: steps(P.arm, { notes: { [armStuff]: "Nur die Hand und den unteren Arm ausstopfen. Oben bleibt der Arm leer, damit er locker hängt.",
         [P.arm.length - 1]: `Öffnung flach legen und mit ${P.arm.at(-1).n / 2} fM durch beide Lagen schließen. Langen Faden lassen.` } }) },
     { id: "schwanz", name: "Schwanz", make: 1, key: "tail", rows: null, intro: `Eine Kordel mit Quaste in ${N("quaste")}.`,
       steps: [{ type: "row", c: F.fell, label: "Kordel", text: `${tailCh + 1} LM anschlagen. Ab der 2. LM zurück: ${tailCh} Km`, n: tailCh },
         { type: "row", c: F.quaste, label: "Quaste", text: `8 Fäden in ${N("quaste")}, je ${Math.ceil(mm(REF.tassel * 2 + 8) / 10)} cm, durch das Ende ziehen, mittig knoten und auf ${cm(REF.tassel)} cm kürzen` }] },
-    { id: "schal", name: "Schal", make: 1, key: "scarf", rows: null, intro: "Drei Streifen, der Länge nach gehäkelt. An jedem Ende 5 cm Faden hängen lassen, das werden die Fransen.",
+    ...(!F.schal ? [] : [{ id: "schal", name: "Schal", make: 1, key: "scarf", rows: null, intro: "Drei Streifen, der Länge nach gehäkelt. An jedem Ende 5 cm Faden hängen lassen, das werden die Fransen.",
       steps: [{ type: "row", c: F.schal, label: "Anschlag", text: `${scarfCh + 1} LM, nicht zu fest`, n: scarfCh + 1 },
         ...[F.schal, "weiss", "schwarz"].map((k, i) => ({ type: "row", c: k, swap: i > 0, label: scarfRows > 1 ? `${COLORS[k].name}, ${scarfRows} R` : COLORS[k].name, n: scarfCh,
-          text: (i ? `Neu anschlingen, ` : `Ab der 2. LM `) + `${scarfCh} fM${i ? " ins hintere Maschenglied" : ""}` + (scarfRows > 1 ? `, ${scarfRows} Reihen` : "") }))] },
+          text: (i ? `Neu anschlingen, ` : `Ab der 2. LM `) + `${scarfCh} fM${i ? " ins hintere Maschenglied" : ""}` + (scarfRows > 1 ? `, ${scarfRows} Reihen` : "") }))] }]),
     { id: "locken", name: "Locken", make: 3, key: "curls", rows: null,
       intro: kid ? "Gehäkelte Spirallocken statt Pfeifenputzer, ohne Draht." : `Aus Pfeifenputzer in ${F.draht[0][0].toUpperCase() + F.draht[0].slice(1)} gedreht.`,
       steps: kid ? [{ type: "row", c: F.locke, label: "Locke", text: `${curlCh + 1} LM. Ab der 2. LM in jede LM 2 fM. Die Locke dreht sich von selbst ein`, n: curlCh * 2 }]
@@ -250,8 +268,9 @@ export function build(cfg) {
   const add = (rows, k) => rows.forEach(r => need(r.c, r.n * k));
   add(P.leg, 2); add(P.body, 1); add(P.arm, 2); add(P.horn, 2); add(P.ear, 2); add(P.muzzle, 1);
   need(F.hose, P.body[P.rim].n); need(F.fell, tailCh * 2); if (kid) need(F.locke, curlCh * 6);
-  for (const k of [F.schal, "weiss", "schwarz"]) need(k, scarfCh * scarfRows); need(F.schal, scarfCh);
-  const band = Math.round((P.neck - P.rim) * h / w); if (F.streifen) { need("schwarz", band); need("weiss", band); }
+  if (F.schal) { for (const k of [F.schal, "weiss", "schwarz"]) need(k, scarfCh * scarfRows); need(F.schal, scarfCh); }
+  const lines = (F.stick?.lines || []).map(([c, p]) => { let L = 0; for (let i = 1; i < p.length; i++) L += Math.hypot(mm(p[i][0] - p[i - 1][0]), (p[i][1] - p[i - 1][1]) * (P.neck - P.rim) * h); const n = Math.max(2, Math.round(L / w)); need(c, n); return n; });
+  const lo = Math.min(...lines), hi = Math.max(...lines);
   const total = Object.values(count).reduce((a, b) => a + b);
   const yarn = Object.keys(count).map(k => {
     const m = count[k] * w * 6.7 / 1000 * 1.15 + (k === F.quaste ? 16 * mm(60) / 1000 : 0) + 1.5, g = m / y.ll * 50;
@@ -262,7 +281,7 @@ export function build(cfg) {
 
   const hornIn = Math.max(4, Math.round(mm(22) / w));
   const sew = [
-    ...(F.streifen ? [{ id: "streifen", t: "Trikotstreifen", d: `Vorn auf dem Pulli, von dir aus rechts, vom Hosenbund bis zum Hals: eine Linie Km in Schwarz auf die Maschen häkeln, außen direkt daneben eine in Weiß. Je etwa ${band} Km.` }] : []),
+    ...(F.stick ? [{ id: F.stick.id || "trikot", t: F.stick.t, d: `${F.stick.d} ${lines.length > 1 ? "Je etwa" : "Etwa"} ${lo === hi ? lo : `${lo} bis ${hi}`} Km.` }] : []),
     { id: "schnauze", t: "Schnauze", d: `Mittig aufs Gesicht, von Rd ${P.neck + 1} bis Rd ${muzTop + 1}. Rundherum annähen und kurz vor Schluss etwas Füllwatte hineingeben.` },
     { id: "augen", t: "Augen", d: kid ? `Zwei schwarze Kreise mit etwa ${eyeMm} mm Durchmesser aufsticken, auf Höhe von Rd ${eyeI + 1}, ${eyeSt} M von Mitte zu Mitte. Je einen weißen Lichtpunkt setzen.`
       : `Sitzen schon. Außen neben jedes Auge einen weißen Bogen sticken, das macht den Blick lebendig.` },
@@ -272,11 +291,11 @@ export function build(cfg) {
     { id: "arme", t: "Arme", d: `Links und rechts, ${pl(Math.max(1, Math.round(mm(8) / h)), "Rd", "Rd")} unter dem Hals. Einen Arm nach oben annähen, dann winkt er.` },
     { id: "schwanz", t: "Schwanz", d: "Hinten mittig direkt an den Hosenbund." },
     { id: "locken", t: "Locken", d: kid ? "Zwischen die Hörner nähen, jede mit mehreren Stichen." : "Zwischen den Hörnern durch die Maschen ziehen und innen im Kopf umbiegen, damit kein Draht heraussteht." },
-    { id: "schal", t: "Schal", d: "Um den Hals legen, den blauen Streifen nach oben, und seitlich hinten knoten." + (kid ? " Den Knoten festnähen und die Fransen kurz schneiden." : "") },
+    ...(!F.schal ? [] : [{ id: "schal", t: "Schal", d: "Um den Hals legen, den blauen Streifen nach oben, und seitlich hinten knoten." + (kid ? " Den Knoten festnähen und die Fransen kurz schneiden." : "") }]),
   ];
   // Stückliste: q = Suchwort für den Einkaufslink
   const num = x => String(x).replace(".", ","), use = {};
-  for (const [c, t] of [[F.fell, "Kopf, Hände, Ohren, Schwanz"], [F.pulli, "Pulli"], [F.hose, "Hose"], [F.bein, "Beine"], [F.huf, "Hufe"], [F.ring, "Beinstreifen"], [F.horn, "Hörner"], [F.nase, "Schnauze"], [F.ohr, "Ohrmitte"], [F.quaste, "Quaste"], [F.schal, "Schal"], ["weiss", "Schal"], ["schwarz", "Schal, gestickte Linien"], ...(F.streifen ? [["schwarz", "Trikotstreifen"], ["weiss", "Trikotstreifen"]] : []), ...(kid ? [[F.locke, "Locken"]] : [])]) (use[c] ||= []).includes(t) || use[c].push(t);
+  for (const [c, t] of [[F.fell, "Kopf, Hände, Ohren, Schwanz"], [F.pulli, F.kit ? "Trikot" : "Pulli"], [F.hose, "Hose"], [F.bein, F.kit ? "Stutzen" : "Beine"], [F.huf, "Hufe"], ...(F.kit ? [[F.sbund, "Stutzenrand"], ...F.kragen.map(c => [c, "Kragen"]), ...F.buend.map(c => [c, "Bündchen"]), ...(F.aermel || []).map(c => [c, "Ärmel"])].filter(([c, t]) => c && !(c === F.pulli && t !== "Stutzenrand")) : [[F.ring, "Beinstreifen"]]), [F.horn, "Hörner"], [F.nase, "Schnauze"], [F.ohr, "Ohrmitte"], [F.quaste, "Quaste"], ...(F.schal ? [[F.schal, "Schal"], ["weiss", "Schal"], ["schwarz", "Schal"]] : []), ["weiss", "Stiche am Auge"], ["schwarz", "gestickte Linien"], ...(F.stick?.lines || []).map(([c]) => [c, F.stick.t]), ...(kid ? [[F.locke, "Locken"]] : [])]) (use[c] ||= []).includes(t) || use[c].push(t);
   const cmUp = x => Math.ceil(mm(x) / 10), box = Math.max(100, Math.ceil(fill * 1.2 / 100) * 100);
   const bom = [
     ...yarn.map(o => ({ c: o.c, n: `${o.g} g`, t: `Baumwollgarn ${COLORS[o.c].name}`, d: `${use[o.c].join(", ")}. Etwa ${o.m} m, ${pl(o.balls, "Knäuel", "Knäuel")} zu 50 g.`, q: `Baumwolle Häkelgarn ${y.ll}m 50g ${COLORS[o.c].q}` })),

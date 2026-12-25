@@ -145,11 +145,13 @@ export async function makeModel(d) {
   };
   const side = (z, phi) => { let i = 0; while (i < br.length - 1 && P.bodyZ[i].z < z) i++; return bk.frame(i, Math.PI / 2 - phi); }; // phi: 0 vorn, + nach links der Figur
 
-  // Trikotstreifen: zwei Linien aus Kettmaschen
-  if (F.streifen) { const g = part("streifen").g, z0 = P.bodyZ[P.rim].z + h * .4, z1 = P.neckZ - mm(3);
-    [["schwarz", 13.5], ["weiss", 17]].forEach(([c, x]) => { const n = Math.round((z1 - z0) / (w * .8)), S = new Stitches();
-      for (let i = 0; i < n; i++) { const z = lerp(z0, z1, (i + .5) / n), f = surf(z, mm(x)), up = surf(z + 1, mm(x)).p.sub(surf(z - 1, mm(x)).p).normalize(); S.add(f.p.addScaledVector(f.n, w * .12), up.clone().cross(f.n), up, f.n, mm(3.4), w * .95, w * .8, c, i, .5); }
-      g.add(S.mesh(G, mats.stitch)); }); }
+  // Aufgehäkelte Linien auf dem Trikot
+  if (F.stick) { const g = part("streifen").g, z0 = P.bodyZ[P.rim].z + h * .4, z1 = P.neckZ - mm(3);
+    for (const [c, pts] of F.stick.lines) { const cu = new T.CatmullRomCurve3(pts.map(([x, f]) => V(mm(x), lerp(z0, z1, f), 0)), false, "catmullrom", pts.length > 3 ? .5 : 0), n = Math.max(2, Math.round(cu.getLength() / (w * .8))), S = new Stitches();
+      const on = u => { const q = cu.getPointAt(Math.min(1, Math.max(0, u))); return surf(q.y, q.x); };
+      for (let i = 0; i < n; i++) { const u = (i + .5) / n, f = on(u), up = on(u + .02).p.sub(on(u - .02).p); up.addScaledVector(f.n, -up.dot(f.n)).normalize();
+        S.add(f.p.addScaledVector(f.n, w * .12), up.clone().cross(f.n), up, f.n, F.stick.wide ? mm(F.stick.wide) : w * .85, w * .95, w * .8, c, i, .5); }
+      g.add(S.mesh(G, mats.stitch)); } }
 
   // Hosenbund
   const rim = part("bund"), RS = new Stitches(), rr = br[P.rim - 1];
@@ -213,7 +215,7 @@ export async function makeModel(d) {
   for (const sx of [-1, 1]) { const y0 = REF.eyeZ + 7.4, pts = [[4.5, 5.2], [9, 5.4], [14, 3.6], [19, .2]].map(([x, y]) => { const f = surf(P.at(y0 + y), sx * mm(x)); return f.p.addScaledVector(f.n, w * .3); }); brows.g.add(tube(pts, w * .22, "schwarz", { seg: 20 })); }
 
   // Band aus drei Streifen: Schal
-  const scarf = part("schal"), SS = new Stitches(), sw = mm(3.5), cols = [F.schal, "weiss", "schwarz"];
+  if (F.schal) { const scarf = part("schal"), SS = new Stitches(), sw = mm(3.5), cols = [F.schal, "weiss", "schwarz"];
   const ribbon = (pts, normal, closed) => { const cu = new T.CatmullRomCurve3(pts, closed), L = cu.getLength(), n = Math.round(L / (w * .92));
     for (let i = 0; i < n; i++) { const u = (i + .5) / n, p = cu.getPointAt(u), t = cu.getTangentAt(u), N = normal(p, u).clone(); N.addScaledVector(t, -N.dot(t)).normalize(); const W = t.clone().cross(N).normalize();
       if (closed && W.y < 0) W.negate();
@@ -229,7 +231,7 @@ export async function makeModel(d) {
     for (const e of ends) { const cu = ribbon(e, () => out), end = cu.getPointAt(1), t = cu.getTangentAt(1), W = t.clone().cross(out).normalize();
       cols.forEach((c, k) => { for (let j = 0; j < 2; j++) { const o = end.clone().addScaledVector(W, (1 - k) * sw + (j - .5) * sw * .4), L = mm(kid ? 7 : 15 + rnd() * 6);
         scarf.g.add(tube([o.clone().addScaledVector(t, -mm(2)), o.clone().addScaledVector(t, L * .5).addScaledVector(W, mm(rnd() * 3 - 1.5)), o.clone().addScaledVector(t, L).addScaledVector(W, mm(rnd() * 7 - 3.5)).addScaledVector(out, mm(rnd() * 3))], w * .2, c, { seg: 12 })); } }); }
-    scarf.g.add(SS.mesh(d.total > 10000 ? small : G, mats.stitch)); }
+    scarf.g.add(SS.mesh(d.total > 10000 ? small : G, mats.stitch)); } }
 
   // Schwanz
   const tail = part("schwanz"); { const f = side(P.bodyZ[P.rim - 1].z, Math.PI), o = f.p, q = (x, y, z) => o.clone().add(V(mm(x), mm(y), mm(z)));

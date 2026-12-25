@@ -38,7 +38,7 @@ async function remodel() {
 
 // ---- Anleitung ----
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const ball = c => { const h = COLORS[c].hex, l = c === "schwarz" ? "#555a66" : c === "weiss" ? "#b9c0ca" : c === "dunkelbraun" ? "#a0725f" : "#0004"; return `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="${h}" stroke="${c === "weiss" ? "#9aa3b0" : "none"}"/><g fill="none" stroke="${l}" stroke-width="1.6"><path d="M6 17Q22 8 39 14M4 23Q22 13 42 21M5 29Q22 20 42 28M9 36Q22 27 39 34"/><path d="M15 5Q27 20 24 43M23 3Q36 19 33 40"/></g></svg>`; };
+const ball = c => { const h = COLORS[c].hex, l = c === "schwarz" ? "#555a66" : c === "weiss" ? "#b9c0ca" : c === "dunkelbraun" ? "#a0725f" : c === "kobalt" ? "#6f97d0" : "#0004"; return `<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="${h}" stroke="${c === "weiss" ? "#9aa3b0" : "none"}"/><g fill="none" stroke="${l}" stroke-width="1.6"><path d="M6 17Q22 8 39 14M4 23Q22 13 42 21M5 29Q22 20 42 28M9 36Q22 27 39 34"/><path d="M15 5Q27 20 24 43M23 3Q36 19 33 40"/></g></svg>`; };
 const key = (p, s, i) => `${p.id}:${s.type === "rd" ? s.a + "-" + s.b : "r" + i}`;
 
 function row(p, s, i) {
@@ -79,14 +79,14 @@ $("parts").addEventListener("click", e => { const b = e.target.closest("button")
   if ("full" in b.dataset) { v.upto = null; paint(v); } else { const n = boxes(p).find(x => !x.checked); if (n) n.click(); } });
 
 // ---- Nähansichten ----
-const LOOK = { streifen: [.45, .05, 1.7], schnauze: [0, .05, 1.9], augen: [.15, .1, 2.1], brauen: [0, .25, 2.1], hoerner: [0, .15, 1.5], ohren: [.5, -.25, 1.7], arme: [0, .08, 1.15], schwanz: [2.8, .1, 1.3], locken: [.2, .5, 1.7], schal: [2.3, .15, 1.5] };
+const LOOK = { trikot: [0, .05, 1.7], streifen: [.45, .05, 1.7], schnauze: [0, .05, 1.9], augen: [.15, .1, 2.1], brauen: [0, .25, 2.1], hoerner: [0, .15, 1.5], ohren: [.5, -.25, 1.7], arme: [0, .08, 1.15], schwanz: [2.8, .1, 1.3], locken: [.2, .5, 1.7], schal: [2.3, .15, 1.5] };
 $("sewlist").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $("sewlist").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); const [yaw, pitch, zoom] = LOOK[d.sew[b.dataset.s].id];
-  const y = { streifen: .46, schnauze: .66, augen: .74, brauen: .78, hoerner: .85, ohren: .76, arme: .5, schwanz: .35, locken: .85, schal: .52 }[d.sew[b.dataset.s].id]; sew.lookY = sew.lookY ?? .5; glide(sew, { yaw, pitch, zoom, lookY: y }); });
+  const y = { trikot: .42, streifen: .46, schnauze: .66, augen: .74, brauen: .78, hoerner: .85, ohren: .76, arme: .5, schwanz: .35, locken: .85, schal: .52 }[d.sew[b.dataset.s].id]; sew.lookY = sew.lookY ?? .5; glide(sew, { yaw, pitch, zoom, lookY: y }); });
 
 // ---- Konfigurator ----
 $("sizes").innerHTML = SIZES.map(s => `<button type="button" data-h="${s.h}">${s.name}<small>${s.h} cm</small></button>`).join("");
 $("yarns").innerHTML = YARNS.map(y => `<label><input type="radio" name="yarn" id="yarn-${y.id}" value="${y.id}">${y.name}<small>${y.ll} m / 50 g<br>Nadel ${de(y.hook, 1)}</small></label>`).join("");
-$("looks").innerHTML = LOOKS.map(l => `<label><input type="radio" name="look" id="look-${l.id}" value="${l.id}"><i class="sw">${["fell", "pulli", "hose", "nase"].map(k => `<i style="background:${COLORS[l[k]].hex}"></i>`).join("")}</i>${l.name}<small>${l.info}</small></label>`).join("");
+$("looks").innerHTML = LOOKS.map(l => `<label><input type="radio" name="look" id="look-${l.id}" value="${l.id}"><i class="sw">${(l.kit ? ["pulli", "hose", "bein"] : ["fell", "pulli", "hose", "nase"]).map(k => `<i style="background:${COLORS[l[k]].hex}"></i>`).join("")}</i>${l.name}<small>${l.info}</small></label>`).join("");
 function sync() {
   const y = YARNS.find(o => o.id === cfg.yarn) || YARNS[1];
   $("h").value = cfg.h; $("hout").textContent = cfg.h + " cm"; $("kid").checked = cfg.kid; $("yarn-" + y.id).checked = true; if (!LOOKS.some(l => l.id === cfg.look)) cfg.look = LOOKS[0].id; $("look-" + cfg.look).checked = true;
