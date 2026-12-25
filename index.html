@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Lohmann häkeln</title>
+<meta name="claude:search" content="Häkelanleitung für Lohmann, den braunen Stier mit blauem Pulli und schwarz-weiß-blauem Schal. Man wählt Größe, Farben und Garn, die Maschenzahlen rechnen sich neu, und hakt die Runden beim Häkeln ab. Dazu ein drehbares 3D-Modell aus einzelnen Maschen. Amigurumi-Anleitung, Kuscheltier, Crochet pattern, Bulle, Kuh.">
+<meta name="description" content="Kostenlose Häkelanleitung für Lohmann mit drehbarem 3D-Modell. Größe und Garn wählen, die Maschenzahlen passen sich an.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Lohmann häkeln">
+<meta property="og:description" content="Häkelanleitung mit 3D-Modell in deiner Wunschgröße.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5c0 6 3 9 8 9h10c5 0 8-3 8-9-3 3-5 4-8 4H11C8 9 6 8 3 5z' fill='%23dfe3e6'/%3E%3Ccircle cx='16' cy='18' r='10' fill='%237d4a35'/%3E%3Cellipse cx='16' cy='22' rx='6' ry='5' fill='%23fff'/%3E%3Ccircle cx='12' cy='15' r='1.8'/%3E%3Ccircle cx='20' cy='15' r='1.8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="scarfbar" aria-hidden="true"><i></i></div>
+
+<header class="hero">
+  <div class="ground" aria-hidden="true"></div>
+  <div class="inner">
+    <div class="lead">
+      <span class="sticker">Fan-Projekt</span>
+      <h1 class="lock"><span class="t">Lohmann </span><span class="w">selber häkeln</span></h1>
+      <p>Der Bielefelder Stier in deiner Größe. Stell ein, wie groß er werden soll, und die ganze Anleitung rechnet sich um.</p>
+    </div>
+    <div class="stage">
+      <canvas id="hero" role="img" aria-label="Drehbares 3D-Modell von Lohmann. Mit Maus, Finger oder Pfeiltasten drehen."></canvas>
+      <p id="wait">Modell wird gehäkelt …</p>
+      <div class="views" role="group" aria-label="Ansicht">
+        <button data-view="0,.08">Vorne</button><button data-view="1.57,.08">Seite</button><button data-view="3.14,.1">Hinten</button><button data-view="0,-1.05">Unten</button>
+        <button id="zout" aria-label="Verkleinern">−</button><button id="zin" aria-label="Vergrößern">+</button>
+      </div>
+    </div>
+    <form class="config" id="config" onsubmit="return false">
+      <div class="size"><label for="h">Größe</label><output id="hout" for="h">19 cm</output></div>
+      <input type="range" id="h" min="12" max="45" step="1" value="19">
+      <div class="chips" id="sizes"></div>
+      <fieldset><legend>Farben</legend><div id="looks" class="opts"></div></fieldset>
+      <fieldset><legend>Garn und Nadel</legend><div id="yarns" class="opts"></div></fieldset>
+      <label class="check"><input type="checkbox" id="kid"><span><b>Ohne Kleinteile</b>Gestickte Augen und Häkellocken, für kleine Kinder</span></label>
+      <details id="gauge"><summary>Eigene Maschenprobe</summary>
+        <p>Häkle ein Quadrat und zähle auf 10 cm.</p>
+        <div class="pair"><label>Maschen<input type="number" id="st" inputmode="numeric" min="6" max="45"></label><label>Runden<input type="number" id="rd" inputmode="numeric" min="6" max="55"></label></div>
+      </details>
+      <dl class="facts" id="facts"></dl>
+    </form>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Abschnitte"><div class="scroll" id="toc"></div></nav>
+
+<main>
+<section id="material" class="band blue">
+  <div class="bomhead"><h2 class="lock" style="--w:380px"><span class="w">Deine </span><span class="t">Stückliste</span></h2><div class="tools"><button class="btn" id="copybom">Liste kopieren</button></div></div>
+  <ul id="bom"></ul>
+  <p class="hint" id="bomhint"></p><p class="hint" id="bomcopied" role="status"></p>
+</section>
+
+<section id="grundlagen" class="band torn">
+  <h2 class="lock"><span class="t">Bevor du </span><span class="w">loslegst</span></h2>
+  <div class="basics">
+    <div><h3>Abkürzungen</h3>
+      <dl class="abbr"><dt>M</dt><dd>Masche</dd><dt>Rd, R</dt><dd>Runde, Reihe</dd><dt>LM</dt><dd>Luftmasche</dd><dt>Km</dt><dd>Kettmasche</dd><dt>fM</dt><dd>feste Masche</dd><dt>zun</dt><dd>2 fM in dieselbe Masche</dd><dt>abn</dt><dd>2 M unsichtbar zusammenhäkeln</dd><dt>Fadenring</dt><dd>verstellbarer Ring für den Anfang, danach zuziehen</dd><dt>[24]</dt><dd>so viele M hat die Runde am Ende</dd></dl></div>
+    <div><h3>So wird gehäkelt</h3>
+      <ul class="tips">
+        <li><b>In Spiralen.</b> Runden nicht mit einer Kettmasche schließen, einfach weiterhäkeln. Der Marker zeigt den Anfang.</li>
+        <li><b>Klammern wiederholen.</b> „(5 fM, zun) × 6“ heißt: alles in der Klammer sechsmal hintereinander.</li>
+        <li><b>Unsichtbar abnehmen.</b> Nur die vorderen Maschenglieder der nächsten 2 M aufnehmen, Faden durchholen, dann beide Schlingen abmaschen.</li>
+        <li><b>Farbe wechseln.</b> Die letzte fM vor dem Wechsel schon mit der neuen Farbe abmaschen. So bleibt die Kante sauber.</li>
+        <li><b>Fest häkeln.</b> Siehst du die Füllung durch, nimm eine kleinere Nadel.</li>
+      </ul></div>
+    <div><h3>Maschenprobe</h3><p class="big" id="probe"></p><p id="probetext"></p></div>
+  </div>
+</section>
+
+<div id="parts"></div>
+
+<section id="naehen" class="band blue torn v2">
+  <h2 class="lock"><span class="t">Zusammen</span><span class="w">nähen</span></h2>
+  <div class="sew"><div class="fig"><canvas id="sewfig" role="img" aria-label="Fertiger Lohmann, drehbar"></canvas><p class="hint">Tippe auf einen Schritt, um die Stelle zu sehen.</p></div><ol id="sewlist"></ol></div>
+</section>
+
+<section id="original" class="band torn">
+  <h2 class="lock"><span class="w">Die gehäkelte </span><span class="t">Vorlage</span></h2>
+  <div class="photos"><figure><img src="assets/foto-vorne.jpg" alt="Gehäkelter Lohmann von vorne, ein Arm winkt" loading="lazy" width="900" height="1200"><figcaption>Von vorne, mit winkendem Arm</figcaption></figure><figure><img src="assets/foto-seite.jpg" alt="Lohmann von der Seite, Ohr, Horn und Schwanz sind zu sehen" loading="lazy" width="900" height="1200"><figcaption>Seitlich, mit Ohr und Schwanz</figcaption></figure><figure><img src="assets/foto-hinten.jpg" alt="Lohmann von hinten mit geknotetem Schal" loading="lazy" width="900" height="1200"><figcaption>Von hinten, mit Schalknoten</figcaption></figure></div>
+</section>
+</main>
+
+<footer class="blue torn v2">
+  <div class="inner">
+    <div><h2>Weitergeben</h2><p>Der Link merkt sich Größe, Farben und Garn.</p><div class="row"><button class="btn" id="copy">Link kopieren</button><button class="btn alt" id="print" hidden>Drucken oder als PDF sichern</button></div><p id="copied" role="status"></p></div>
+    <div><h2>Gut zu wissen</h2><p>Inoffizielles Fan-Projekt, nicht mit dem DSC Arminia Bielefeld verbunden. Bitte nur für dich und zum Verschenken häkeln, nicht zum Verkaufen.</p><p>Die Maße stammen vom fotografierten Häkel-Lohmann, die Maschenzahlen sind daraus berechnet. Garnmengen und Zeiten sind Schätzwerte.</p></div>
+  </div>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
